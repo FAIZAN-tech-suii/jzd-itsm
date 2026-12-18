@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="JZD Technologies IT Service Management Portal" />
+  <title>JZD Technologies | ITSM Portal</title>
+  <link rel="icon" href="assets/company-logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="assets/company-logo.png" alt="JZD Technologies" />
+      </div>
+      <div class="login-copy">
+        <span class="eyebrow">IT SERVICE MANAGEMENT</span>
+        <h1>Welcome back</h1>
+        <p>Sign in to manage requests, incidents, changes and service enquiries.</p>
+      </div>
+      <form id="loginForm" class="form-stack">
+        <label>Email
+          <input id="loginEmail" type="email" placeholder="you@company.com" required />
+        </label>
+        <label>Password
+          <input id="loginPassword" type="password" placeholder="Enter your password" minlength="4" required />
+        </label>
+        <div class="login-row">
+          <label class="check"><input type="checkbox" id="rememberMe" /> Remember me</label>
+          <button type="button" class="text-button" id="forgotPassword">Forgot password?</button>
+        </div>
+        <button class="primary-btn full" type="submit">Sign in</button>
+        <p class="demo-note">Secure portal login. Your session is protected by the Cloudflare Worker.</p>
+        <button type="button" class="text-button" id="setupLink" hidden>First-time admin setup</button>
+      </form>
+    </div>
+    <div class="login-footer">© <span id="loginYear"></span> JZD Technologies</div>
+  </div>
+
+  <div id="app" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/company-logo.png" alt="JZD Technologies" />
+      </div>
+
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span>Home</button>
+        <button class="nav-item" data-page="aiOverview"><span class="nav-icon">✦</span>AI Overview</button>
+        <button class="nav-item" data-page="request"><span class="nav-icon">▣</span>Requests</button>
+        <button class="nav-item" data-page="incident"><span class="nav-icon">!</span>Incidents</button>
+        <button class="nav-item" data-page="change"><span class="nav-icon">↻</span>Changes</button>
+        <button class="nav-item" data-page="problem"><span class="nav-icon">◈</span>Problems</button>
+        <button class="nav-item" data-page="knowledge"><span class="nav-icon">?</span>Knowledge</button>
+        <button class="nav-item" data-page="assets"><span class="nav-icon">▤</span>Assets</button>
+        <button class="nav-item" data-page="reports"><span class="nav-icon">▥</span>Reports</button>
+        <button class="nav-item" data-page="enquiry"><span class="nav-icon">✉</span>Enquiry</button>
+        <button class="nav-item" data-page="admin" id="adminNav" hidden><span class="nav-icon">⚙</span>Administration</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="support-card">
+          <span class="support-dot"></span>
+          <div><strong>Service desk online</strong><small>Typical response: &lt; 2 hrs</small></div>
+        </div>
+        <button id="logoutBtn" class="logout-btn">↪ <span>Sign out</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button id="menuBtn" class="icon-btn mobile-only" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>ITSM Portal</span><b>/</b><strong id="pageTitle">Home</strong></div>
+        <div class="top-actions">
+          <button class="icon-btn" title="Notifications" id="notifyBtn">♢<span class="notification-dot"></span></button>
+          <div class="user-chip">
+            <div class="avatar" id="avatar">JD</div>
+            <div><strong id="userName">Portal User</strong><small id="userEmail">user@company.com</small></div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content" id="content"></div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
