@@ -379,10 +379,12 @@ async function runWorkersAiJson(env, systemPrompt, userPrompt) {
         max_tokens: 1400,
         temperature: 0.2
       });
-      const raw = typeof result === "string"
+      const responseVal = typeof result === "string"
         ? result
-        : (result?.response || result?.result?.response || JSON.stringify(result));
-      const parsed = extractJsonObject(raw);
+        : (result?.response ?? result?.result?.response ?? result);
+      const parsed = (responseVal && typeof responseVal === "object" && !Array.isArray(responseVal))
+        ? responseVal
+        : extractJsonObject(responseVal);
       if (parsed) return { parsed, model, source: "workers-ai" };
     } catch (err) {
       console.error(JSON.stringify({ event: "workers_ai_error", model, error: String(err?.message || err) }));

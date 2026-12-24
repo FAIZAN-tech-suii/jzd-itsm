@@ -154,6 +154,20 @@ test("generateTicketAiOverview parses Workers AI fenced JSON and falls back clea
   assert.ok(fallbackResult.overview.tier_playbooks.L1.possible_solutions.length > 0);
   assert.ok(fallbackResult.overview.tier_playbooks.L2.possible_solutions.length > 0);
   assert.ok(fallbackResult.overview.tier_playbooks.L3.possible_solutions.length > 0);
+
+  const objectAiResult = await generateTicketAiOverview({
+    AI: {
+      run: async () => ({
+        response: {
+          problem_summary: "Structured object response parsed directly.",
+          current_tier: "L2",
+          probable_causes: ["Expired certificate"]
+        }
+      })
+    }
+  }, ctx);
+  assert.equal(objectAiResult.source, "workers-ai");
+  assert.equal(objectAiResult.overview.problem_summary, "Structured object response parsed directly.");
 });
 
 test("end-to-end Worker API: AI Overview per ticket, caching, escalation invalidation, requester isolation, and queue summary", async () => {
